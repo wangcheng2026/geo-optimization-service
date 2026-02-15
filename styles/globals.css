@@ -1,0 +1,116 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --primary: #3B82F6;
+  --secondary: #10B981;
+  --accent: #8B5CF6;
+  --dark: #1E293B;
+  --light: #F8FAFC;
+}
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background-color: var(--light);
+  color: var(--dark);
+  line-height: 1.6;
+}
+
+@layer components {
+  .container {
+    @apply mx-auto px-4 sm:px-6 lg:px-8;
+  }
+  .btn {
+    @apply px-4 py-2 rounded-lg font-medium transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2;
+  }
+  .btn-primary {
+    @apply bg-primary text-white hover:bg-primary/90 focus:ring-primary/50;
+  }
+  .btn-secondary {
+    @apply bg-secondary text-white hover:bg-secondary/90 focus:ring-secondary/50;
+  }
+  .btn-outline {
+    @apply border border-gray-300 hover:bg-gray-100 focus:ring-gray-200;
+  }
+  .card {
+    @apply bg-white rounded-xl shadow-sm p-6;
+  }
+  .input {
+    @apply w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary;
+  }
+  .nav-link {
+    @apply px-3 py-2 rounded-md text-sm font-medium transition-colors duration-200;
+  }
+  .nav-link:hover {
+    @apply bg-gray-100;
+  }
+  .nav-link.active {
+    @apply bg-primary/10 text-primary;
+  }
+}
+
+/* 响应式设计 */
+@media (max-width: 640px) {
+  .container {
+    @apply px-3;
+  }
+}
+
+/* 动画效果 */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in {
+  animation: fadeIn 0.5s ease-out forwards;
+}
+
+/* 加载动画 */
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.spinner {
+  animation: spin 1s linear infinite;
+}
+
+/* 表格样式 */
+table {
+  @apply w-full border-collapse;
+}
+
+tr {
+  @apply border-b border-gray-200;
+}
+
+tr:last-child {
+  @apply border-b-0;
+}
+
+th {
+  @apply px-4 py-3 text-left font-medium text-gray-700 bg-gray-50;
+}
+
+td {
+  @apply px-4 py-3;
+}
+
+/* 响应式表格 */
+@media (max-width: 640px) {
+  table {
+    @apply block overflow-x-auto;
+  }
+}
